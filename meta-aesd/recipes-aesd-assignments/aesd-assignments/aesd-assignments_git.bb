@@ -10,7 +10,7 @@ SRC_URI = "git://git@github.com/cu-ecen-aeld/assignments-3-and-later-Youssef-Ess
 
 PV = "1.0+git${SRCPV}"
 # TODO: set to reference a specific commit hash in your assignment repo
-SRCREV = "6d4e7c52591a5bc43da83d5dec39dedce1a411e6"
+SRCREV = "004f6c2aa957bc216ccbbe29ec5c62529a439815"
 
 # This sets your staging directory based on WORKDIR, where WORKDIR is defined at 
 # https://docs.yoctoproject.org/ref-manual/variables.html?highlight=workdir#term-WORKDIR
@@ -29,9 +29,8 @@ RDEPENDS:${PN} += "libgcc"
 
 # TODO: customize these as necessary for any libraries you need for your application
 # (and remove comment)
-TARGET_CFLAGS += "-pthread"
+TARGET_CFLAGS += "-pthread -I${S}/api"
 TARGET_LDFLAGS += "-pthread -lrt"
-INCLUDES += "-I${S}/api"
 
 do_configure () {
 	:
