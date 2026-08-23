@@ -24,6 +24,9 @@ INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME:${PN} = "aesdsocket-start-stop"
 FILES:${PN} += "${bindir}/aesdsocket"
 
+# Add libgcc dependency to avoid undefined reference errors
+RDEPENDS:${PN} += "libgcc"
+
 # TODO: customize these as necessary for any libraries you need for your application
 # (and remove comment)
 TARGET_CFLAGS += "-pthread"
