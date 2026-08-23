@@ -22,6 +22,21 @@ else
 	echo "${CONFLINE} already exists in the local.conf file"
 fi
 
+YOCTO_CACHE="${HOME}/.yocto-cache"
+mkdir -p "${YOCTO_CACHE}/downloads" "${YOCTO_CACHE}/sstate-cache"
+
+append_local_conf_line() {
+	local line="$1"
+	if grep -Fqx "${line}" conf/local.conf; then
+		echo "${line} already exists in the local.conf file"
+	else
+		echo "Append ${line} in the local.conf file"
+		echo "${line}" >> conf/local.conf
+	fi
+}
+
+append_local_conf_line "DL_DIR ?= \"${YOCTO_CACHE}/downloads\""
+append_local_conf_line "SSTATE_DIR ?= \"${YOCTO_CACHE}/sstate-cache\""
 
 bitbake-layers show-layers | grep "meta-aesd" > /dev/null
 layer_info=$?
