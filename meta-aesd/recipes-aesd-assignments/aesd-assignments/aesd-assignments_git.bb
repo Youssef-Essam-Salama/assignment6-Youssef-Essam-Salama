@@ -10,7 +10,7 @@ SRC_URI = "git://git@github.com/cu-ecen-aeld/assignments-3-and-later-Youssef-Ess
 
 PV = "1.0+git${SRCPV}"
 # TODO: set to reference a specific commit hash in your assignment repo
-SRCREV = "7e4a610ddc1a81c999971d0583b57bddde594316"
+SRCREV = "6d4e7c52591a5bc43da83d5dec39dedce1a411e6"
 
 # This sets your staging directory based on WORKDIR, where WORKDIR is defined at 
 # https://docs.yoctoproject.org/ref-manual/variables.html?highlight=workdir#term-WORKDIR
@@ -20,12 +20,15 @@ S = "${WORKDIR}/git/server"
 
 # TODO: Add the aesdsocket application and any other files you need to install
 # See https://git.yoctoproject.org/poky/plain/meta/conf/bitbake.conf?h=kirkstone
+INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME:${PN} = "aesdsocket-start-stop"
 FILES:${PN} += "${bindir}/aesdsocket"
 
 # TODO: customize these as necessary for any libraries you need for your application
 # (and remove comment)
+TARGET_CFLAGS += "-pthread"
 TARGET_LDFLAGS += "-pthread -lrt"
+INCLUDES += "-I${S}/api"
 
 do_configure () {
 	:
