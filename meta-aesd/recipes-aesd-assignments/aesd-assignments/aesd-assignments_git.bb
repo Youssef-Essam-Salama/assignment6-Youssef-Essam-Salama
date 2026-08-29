@@ -10,7 +10,7 @@ SRC_URI = "git://git@github.com/cu-ecen-aeld/assignments-3-and-later-Youssef-Ess
 
 PV = "1.0+git${SRCPV}"
 # TODO: set to reference a specific commit hash in your assignment repo
-SRCREV = "6b0d3d4542db462b8924c76b2a60d019344bffe6"
+SRCREV = "4a5033a88e7dface48eb7ab555272aa9afbcdfea"
 
 # This sets your staging directory based on WORKDIR, where WORKDIR is defined at
 # https://docs.yoctoproject.org/ref-manual/variables.html?highlight=workdir#term-WORKDIR
@@ -29,7 +29,7 @@ PACKAGES =+ "${PN}-aesdchar"
 
 INITSCRIPT_PACKAGES = "${PN}-aesdchar ${PN}"
 INITSCRIPT_NAME:${PN}-aesdchar = "aesdchardev-start-stop"
-INITSCRIPT_PARAMS:${PN}-aesdchar = "defaults 98"
+INITSCRIPT_PARAMS:${PN}-aesdchar = "defaults 97"
 INITSCRIPT_NAME:${PN} = "aesdsocket-start-stop"
 INITSCRIPT_PARAMS:${PN} = "defaults 99"
 
@@ -44,7 +44,7 @@ RDEPENDS:${PN} += "libgcc ${PN}-aesdchar"
 
 # TODO: customize these as necessary for any libraries you need for your application
 # (and remove comment)
-TARGET_CFLAGS += "-pthread -I${S}/api"
+TARGET_CFLAGS += "-pthread -I${S}/api -I${S}/cfg"
 TARGET_LDFLAGS += "-pthread -lrt"
 
 do_configure () {
